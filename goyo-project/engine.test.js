@@ -171,6 +171,31 @@ test('invalid HTML and truncated MP3 are failures, never counted as saved', asyn
   store.destroy();
 });
 
+test('moving the install scope reuses complete saved audio without network or duplicate storage', async () => {
+  const cacheStorage = new MemoryStorage();
+  const originalBase = 'https://jinwoo165.github.io/ddalkkak/goyo/';
+  const original = new OfflineStore(tracks.slice(0, 1), {
+    cacheStorage, baseURL: originalBase, fetcher: async () => mp3Response(),
+  });
+  await original.init({ register: false });
+  await original.download();
+  const migratedTracks = [{ ...tracks[0], src: original.urlFor(tracks[0]) }];
+  const moved = new OfflineStore(migratedTracks, {
+    cacheStorage, baseURL: 'https://jinwoo165.github.io/goyo/', cacheName: original.cacheName,
+    fetcher: async () => { assert.fail('Existing saved audio must not be downloaded again'); },
+  });
+  await moved.init({ register: false });
+  assert.equal(moved.snapshot().storedCount, 1);
+  assert.equal(moved.snapshot().storedBytes, 1024);
+  assert.equal(moved.urlFor(migratedTracks[0]), original.urlFor(tracks[0]));
+  await moved.download();
+  const blobURL = await moved.getBlobUrl(migratedTracks[0]);
+  assert.ok(blobURL.startsWith('blob:'));
+  assert.equal((await cacheStorage.keys()).length, 1);
+  assert.equal((await (await cacheStorage.open(original.cacheName)).keys()).length, 1);
+  original.destroy(); moved.destroy();
+});
+
 test('smaller catalog files replace old downloads while a failed update keeps the old playable file', async () => {
   const cacheStorage = new MemoryStorage();
   const baseURL = 'https://example.com/goyo/';

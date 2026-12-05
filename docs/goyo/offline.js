@@ -3,7 +3,8 @@ export class OfflineStore extends EventTarget {
   constructor(tracks = [], options = {}) {
     super();
     this.baseURL = new URL(options.baseURL || './', import.meta.url);
-    this.cacheName = `goyo-${encodeURIComponent(this.baseURL.pathname)}-audio-v1`;
+    // A same-origin installation move can reuse Goyo's existing audio without copying it.
+    this.cacheName = options.cacheName || `goyo-${encodeURIComponent(this.baseURL.pathname)}-audio-v1`;
     this.catalog = new Map(tracks.map(track => [track.id, track]));
     this.cacheStorage = options.cacheStorage ?? globalThis.caches;
     this.fetcher = options.fetcher ?? globalThis.fetch?.bind(globalThis);

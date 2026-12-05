@@ -1,9 +1,10 @@
 /* Every cache is scoped to this app's directory. Never delete sibling-app caches. */
-const SHELL_VERSION = '2.0.1';
+const SHELL_VERSION = '2.0.2';
 const SCOPE = new URL('./', self.location.href);
+const AUDIO_SCOPE = SCOPE;
 const PREFIX = `goyo-${encodeURIComponent(SCOPE.pathname)}`;
 const SHELL_CACHE = `${PREFIX}-shell-${SHELL_VERSION}`;
-const AUDIO_CACHE = `${PREFIX}-audio-v1`;
+const AUDIO_CACHE = `goyo-${encodeURIComponent(AUDIO_SCOPE.pathname)}-audio-v1`;
 const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'player.js', 'offline.js',
   'tracks.json', 'manifest.webmanifest',
@@ -69,12 +70,12 @@ async function cachedAudio(request) {
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== 'GET' || url.origin !== SCOPE.origin
-      || !url.pathname.startsWith(SCOPE.pathname)) return;
-  if (url.pathname.endsWith('.mp3')) {
+  if (request.method !== 'GET' || url.origin !== SCOPE.origin) return;
+  if (url.pathname.startsWith(AUDIO_SCOPE.pathname) && url.pathname.endsWith('.mp3')) {
     event.respondWith(cachedAudio(request));
     return;
   }
+  if (!url.pathname.startsWith(SCOPE.pathname)) return;
   if (request.mode === 'navigate' &&
       (url.pathname === SCOPE.pathname || url.pathname === new URL('index.html', SCOPE).pathname)) {
     event.respondWith((async () => {
