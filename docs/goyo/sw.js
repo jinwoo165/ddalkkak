@@ -1,5 +1,5 @@
 /* Every cache is scoped to this app's directory. Never delete sibling-app caches. */
-const SHELL_VERSION = '1.0.3';
+const SHELL_VERSION = '1.0.4';
 const SCOPE = new URL('./', self.location.href);
 const PREFIX = `goyo-${encodeURIComponent(SCOPE.pathname)}`;
 const SHELL_CACHE = `${PREFIX}-shell-${SHELL_VERSION}`;
@@ -13,7 +13,7 @@ const SHELL_FILES = [
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(SHELL_CACHE).then(cache =>
-    cache.addAll(SHELL_FILES.map(path => new URL(path, SCOPE).href))));
+    cache.addAll(SHELL_FILES.map(path => new Request(new URL(path, SCOPE).href, { cache: 'reload' })))));
   // A new version waits for the old player to close; do not interrupt sleep playback.
 });
 
