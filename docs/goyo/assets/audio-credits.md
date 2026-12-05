@@ -11,7 +11,7 @@
 - 작곡·편곡 소스: [generate_music.py](https://github.com/jinwoo165/ddalkkak/blob/main/goyo-project/generate_music.py)의 독립된 선율 동기, 화성, 음역 및 악기별 변주. 곡별 시드와 악보 해시는 [tracks.json](../tracks.json), [report.json](https://github.com/jinwoo165/ddalkkak/blob/main/goyo-project/report.json)에 기록합니다.
 - 디지털 연주: FluidSynth, 32,000 Hz 스테레오.
 - 샘플 악기 음색: TimGM6mb SoundFont, `/usr/share/sounds/sf2/TimGM6mb.sf2`.
-- 음원 후처리: FFmpeg, 고역·저역 정리, 시작 3초/마지막 6초 페이드, 2회 측정 기반 약 -23 LUFS 정규화, MP3 80 kbps.
+- 음원 후처리: FFmpeg, 고역·저역 정리, 시작 3초/마지막 6초 페이드, 2회 측정 기반 약 -23 LUFS 정규화, MP3 64 kbps.
 - 모든 곡의 재생시간·파일 해시·실측 음량·최대 피크를 `report.json`으로 확인합니다. 청취 선호도와 실제 휴대폰에서의 취침 중 재생은 별도 사용자 확인이 필요합니다.
 
 ## 음색의 출처와 라이선스

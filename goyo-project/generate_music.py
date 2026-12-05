@@ -208,7 +208,7 @@ def encode(idx,out):
         norm=('loudnorm=I=-23:TP=-4:LRA=7:linear=true:'+
               ':'.join(f'{a}={measurement[b]}' for a,b in [('measured_I','input_i'),('measured_TP','input_tp'),('measured_LRA','input_lra'),('measured_thresh','input_thresh'),('offset','target_offset')]))
         subprocess.run(['ffmpeg','-v','error','-y','-i',str(wav),'-af',base+','+norm,
-          '-ar',str(RATE),'-c:a','libmp3lame','-b:a','80k','-write_xing','1',
+          '-ar',str(RATE),'-c:a','libmp3lame','-b:a','64k','-write_xing','1',
           '-metadata',f'title={meta["title"]}','-metadata','artist=고요 오리지널',
           '-metadata','album=고요 · 밤을 위한 작은 선율',str(path)],check=True)
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(path)]))

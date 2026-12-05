@@ -1,5 +1,5 @@
 /* Every cache is scoped to this app's directory. Never delete sibling-app caches. */
-const SHELL_VERSION = '1.0.2';
+const SHELL_VERSION = '1.0.3';
 const SCOPE = new URL('./', self.location.href);
 const PREFIX = `goyo-${encodeURIComponent(SCOPE.pathname)}`;
 const SHELL_CACHE = `${PREFIX}-shell-${SHELL_VERSION}`;

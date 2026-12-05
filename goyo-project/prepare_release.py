@@ -33,7 +33,7 @@ production = {
     'soundfontSHA256': hashlib.sha256(font).hexdigest(), 'soundfontLicense': 'GPL-2.0',
     'fluidsynthVersion': fluid.fluid_version_str().decode(),
     'ffmpegVersion': subprocess.check_output(['ffmpeg', '-version'], text=True).splitlines()[0],
-    'masterSampleRate': 32000, 'encoding': 'MP3 80 kbps stereo',
+    'masterSampleRate': 32000, 'encoding': 'MP3 64 kbps stereo',
     'catalogueLicense': 'GPL-2.0', 'newCompositions': True,
     'sampledInstrumentRender': True, 'externalMusicGenerationAPI': False,
     'renderEnvironment': 'GitHub Actions / Debian 13',

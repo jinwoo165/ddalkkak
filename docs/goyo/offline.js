@@ -154,8 +154,8 @@ export class OfflineStore extends EventTarget {
           let cached = await cache.match(url);
           let size = cached?.status === 200 ? Number(cached.headers.get('content-length')) : 0;
           if (cached?.status === 200 && !size) size = (await cached.blob()).size;
-          if (!size) {
-            this._stored.delete(track.id);
+          if (!size || (Number(track.bytes) > 0 && size !== Number(track.bytes))) {
+            if (!size) this._stored.delete(track.id);
             // No Range header: Cache API only accepts complete 200 responses.
             const response = await this.fetcher(url, { signal, cache: 'no-cache' });
             if (response.status !== 200) throw new Error(`음원 다운로드 실패 (${response.status})`);
@@ -185,7 +185,7 @@ export class OfflineStore extends EventTarget {
           if (signal.aborted || error.name === 'AbortError') break;
           this.failed += 1;
           this.errors.push({ id: track.id, message: error.name === 'QuotaExceededError'
-            ? '휴대폰 저장 공간이 부족합니다. 저장한 곡 일부를 지운 뒤 다시 시도해 주세요.'
+            ? '브라우저 저장 한도에 도달했어요. 기기 저장 공간과 사이트 데이터 설정을 확인해 주세요.'
             : error.message });
           this._emit('progress');
           this._emit('error');

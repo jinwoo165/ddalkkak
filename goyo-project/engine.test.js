@@ -171,6 +171,28 @@ test('invalid HTML and truncated MP3 are failures, never counted as saved', asyn
   store.destroy();
 });
 
+test('smaller catalog files replace old downloads while a failed update keeps the old playable file', async () => {
+  const cacheStorage = new MemoryStorage();
+  const baseURL = 'https://example.com/goyo/';
+  const oldStore = new OfflineStore(tracks.slice(0, 1), { cacheStorage, baseURL, fetcher: async () => mp3Response() });
+  await oldStore.init({ register: false }); await oldStore.download();
+  const smaller = [{ ...tracks[0], bytes: 768 }];
+  const newStore = new OfflineStore(smaller, { cacheStorage, baseURL, fetcher: async () => { throw new Error('Disconnected'); } });
+  await newStore.init({ register: false }); await newStore.download();
+  assert.equal(newStore.snapshot().failed, 1);
+  assert.equal(newStore.has(smaller[0]), true);
+  assert.equal(newStore.snapshot().storedBytes, 1024);
+  newStore.fetcher = async () => mp3Response(768);
+  await newStore.download();
+  assert.equal(newStore.snapshot().failed, 0);
+  assert.equal(newStore.snapshot().completed, 1);
+  assert.equal(newStore.snapshot().storedBytes, 768);
+  const cache = await cacheStorage.open(newStore.cacheName);
+  assert.equal((await cache.keys()).length, 1);
+  assert.equal((await (await cache.match(newStore.urlFor(smaller[0]))).arrayBuffer()).byteLength, 768);
+  oldStore.destroy(); newStore.destroy();
+});
+
 test('clear deletes only this app audio cache, preserving sibling app and shell', async () => {
   const cacheStorage = new MemoryStorage();
   await cacheStorage.open('ddalkkak-v4'); await cacheStorage.open('goyo-%2Fgoyo%2F-shell-1');
