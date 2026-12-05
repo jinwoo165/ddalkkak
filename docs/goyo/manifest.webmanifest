@@ -2,7 +2,7 @@
   "id": "./",
   "name": "고요 — 밤을 위한 작은 음악실",
   "short_name": "고요",
-  "description": "56곡의 오리지널 디지털 악기 음악을 인터넷 없이 이어 듣는 숙면 음악 앱",
+  "description": "고요 셀렉션 — 작곡가들의 음악 54곡을 저장해 인터넷 없이 이어 듣는 숙면 음악 앱",
   "lang": "ko",
   "start_url": "./?source=installed",
   "scope": "./",

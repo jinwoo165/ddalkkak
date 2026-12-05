@@ -14,5 +14,8 @@
 
 /* Music is grouped by listening style, never by a single instrument. */
 .genre-row{margin-top:0;align-items:center}.genre-filters{flex:1;gap:9px}.genre-filter{display:inline-flex;align-items:center;gap:9px;border-radius:10px;min-height:48px;padding:11px 16px;font-size:14px}.genre-filter svg{width:19px;height:19px}.genre-filter.active{background:#243a47;border-color:#688b92;color:#c9e0dc}
-.genre-jazz{background:#4f3d3e;color:#dbc4b5}.genre-ballad,.genre-newage{background:#33495a;color:#c3dadc}.genre-lullaby{background:#3f405a;color:#d2cbe3}.genre-classical{background:#493848;color:#dbc3d4}.genre-ambient{background:#2b484a;color:#bdd8ce}
+.genre-jazz{background:#4f3d3e;color:#dbc4b5}.genre-ballad{background:#33495a;color:#c3dadc}.genre-lullaby{background:#3f405a;color:#d2cbe3}.genre-classical{background:#493848;color:#dbc3d4}.genre-ambient{background:#2b484a;color:#bdd8ce}
 @media(max-width:700px){.genre-row{display:block}.genre-filters{gap:7px}.genre-filter{font-size:12px;min-height:42px;padding:8px 11px;gap:6px}.genre-filter svg{width:16px;height:16px}.reset-filters{display:block;margin:5px 0 0 auto;min-height:34px}.track-genre{display:none}}
+
+/* Collection attribution and preserved-list notices use the existing quiet layout. */
+.catalogue-notice{margin:-10px 0 24px;font-size:13px;color:var(--muted);line-height:1.8}.catalog-footer a{font-size:inherit;white-space:nowrap;text-underline-offset:3px}.backup-note{font-size:12px!important;color:var(--dim)!important;line-height:1.8;margin:20px 0 0!important}.queue-item>span:first-child{min-width:0;overflow-wrap:anywhere}.queue-composer{display:block;font-size:12px;color:var(--dim);margin-top:2px}

@@ -1,0 +1,42 @@
+{
+  "edition": "goyo-selection-v2",
+  "dateKST": "2026-12-05",
+  "musicFiles": 54,
+  "technicalReport": "report.json",
+  "logicTestsPassed": 25,
+  "browserChecks": {
+    "oldShellUpdatedThroughVisibleButton": true,
+    "oldLastTrackArchivedNoticeVisible": true,
+    "genres": [
+      "jazz",
+      "ballad",
+      "lullaby",
+      "classical",
+      "ambient"
+    ],
+    "jazzAndAmbientMixedCount": 20,
+    "selectedOnlyShuffleQueueCount": 2,
+    "newAudioTimeAdvanced": true,
+    "newAudioPath": "assets/audio-v2/",
+    "responsiveWidths": [
+      390,
+      768
+    ],
+    "downloadedTracks": 21,
+    "downloadBytesApprox": 65400000,
+    "downloadAllCompleted": false,
+    "downloadLimitObservation": "QuotaExceededError after approximately 65.4 MB in the cloud test browser; retry after clearing this app cache had the same result. Browser estimate reported substantially more space. No claim that all 54 were stored in this browser.",
+    "serverStoppedForOfflineCheck": true,
+    "offlineAppReload": true,
+    "offlinePlaybackSource": "blob:",
+    "offlinePlaybackSecondsObserved": 6.559637,
+    "offlineCreditsPage": true
+  },
+  "notVerified": [
+    "actual subjective listening review",
+    "54-track full cache on a physical phone",
+    "actual mobile installation",
+    "overnight locked-screen playback"
+  ],
+  "sourceRights": "CC BY 4.0 x50, CC BY 3.0 x3, CC BY 2.5 x1. Track credits, source URLs and edit notices provided."
+}

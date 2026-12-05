@@ -68,4 +68,4 @@ Media Session 지원 브라우저에서는 잠금화면의 곡 정보·재생·�
 
 ## 검증
 
-`node --test engine.test.js`로 13개 핵심 상태 검증을 실행했습니다. 실제 HTMLMediaElement/브라우저 오프라인/실제 휴대폰 검증을 대신하지 않습니다. 브라우저 QA에서 실제 1곡 재생, 다음곡 자동재생, 저장 후 네트워크 차단 및 새로고침, 캐시 곡 seek, 설치 및 실제 화면 잠금 확인이 필요합니다.
+저장소 루트에서 `node --test goyo-project/engine.test.js goyo-project/catalogue-ui.test.js`로 25개 상태·백업 검증을 실행합니다. 실제 HTMLMediaElement/브라우저 오프라인/실제 휴대폰 검증을 대신하지 않습니다. 브라우저 QA에서 실제 1곡 재생, 다음곡 자동재생, 저장 후 네트워크 차단 및 새로고침, 캐시 곡 seek, 설치 및 실제 화면 잠금 확인이 필요합니다.

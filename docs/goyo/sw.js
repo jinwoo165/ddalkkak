@@ -1,5 +1,5 @@
 /* Every cache is scoped to this app's directory. Never delete sibling-app caches. */
-const SHELL_VERSION = '1.1.0';
+const SHELL_VERSION = '2.0.0';
 const SCOPE = new URL('./', self.location.href);
 const PREFIX = `goyo-${encodeURIComponent(SCOPE.pathname)}`;
 const SHELL_CACHE = `${PREFIX}-shell-${SHELL_VERSION}`;
@@ -8,7 +8,8 @@ const SHELL_FILES = [
   './', 'index.html', 'style.css', 'app.js', 'player.js', 'offline.js',
   'tracks.json', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
-  'assets/audio-credits.md', 'assets/licenses/GPL-2.0.txt', 'assets/licenses/TimGM6mb-COPYRIGHT.txt',
+  'credits.html', 'assets/audio-credits.md',
+  'assets/licenses/CC-BY-4.0.txt', 'assets/licenses/CC-BY-3.0.txt', 'assets/licenses/CC-BY-2.5.txt',
 ];
 
 self.addEventListener('install', event => {

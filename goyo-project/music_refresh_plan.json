@@ -1,6 +1,6 @@
 {
   "version": "ensemble-v2",
-  "status": "awaiting_music_service_connection",
+  "status": "superseded-not-executed",
   "sourceCatalogue": "bc02010087d409875ce7af12d151a77dafb1913d",
   "trackCount": 56,
   "userDirection": "Replace all current tracks with full, warm ensemble compositions. Featured instrument is not a solo limitation. Remove instrument classification. Lyrical smooth-jazz saxophone preference translated into neutral musical descriptors.",
@@ -660,5 +660,7 @@
     "classical": "Original intimate neo-romantic chamber nocturne, soft grand piano, warm legato string quartet and occasional lyrical woodwind. A coherent small concert piece with shaped 8-bar phrases, inner-voice counterpoint, expressive suspensions and gentle resolution. Restrained adagio dynamics throughout. Human rubato and responsive ensemble balance, never a mechanical arpeggio exercise.",
     "ambient": "Deep warm melodic ambient instrumental, layered sustained strings and soft evolving analogue pads, low-register piano fragments with soft attacks, a subtle bowed bass foundation and distant airy woodwind textures. Slow harmonic evolution and a gentle identifiable melodic arc. Organic stereo depth, quiet texture changes, no hiss effects or sharp sparkle, no beat drops, no synthetic alarm tones."
   },
-  "promptAssembly": "categoryPrompts[track.genre] + space + track.prompt + space + commonPrompt"
+  "promptAssembly": "categoryPrompts[track.genre] + space + track.prompt + space + commonPrompt",
+  "supersededBy": "curation_manifest.json",
+  "note": "사용자가 유료 연결을 원하지 않아 이 생성 계획은 실행하지 않았다. 실제 선곡 목록은 curation_manifest.json이다."
 }

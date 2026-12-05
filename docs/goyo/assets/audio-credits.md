@@ -435,4 +435,3 @@ Changes: 원곡 앞부분 2분 58초 발췌·마지막 10초 페이드. 일정�
 Source: https://ccmixter.org/files/airtone/64427
 License: https://creativecommons.org/licenses/by/3.0/
 Changes: 원곡 앞부분 2분 58초 발췌·마지막 10초 페이드. 일정한 음량 조정·MP3 160 kbps 변환.
-

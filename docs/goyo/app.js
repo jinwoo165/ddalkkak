@@ -6,24 +6,65 @@ const icon = (name, cls = '') => `<svg class="${cls}" aria-hidden="true"><use hr
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = seconds => `${Math.floor(Math.max(0,seconds)/60)}:${String(Math.floor(Math.max(0,seconds)%60)).padStart(2,'0')}`;
 const mb = bytes => `${(bytes/1000000).toFixed(1)} MB`;
-const genres = {jazz:'스무스 재즈',ballad:'서정적인 발라드',lullaby:'포근한 자장가',classical:'고요한 클래식',ambient:'깊은 앰비언트',newage:'뉴에이지'};
-const genreIcons = {jazz:'wave',ballad:'heart',lullaby:'moon',classical:'note',ambient:'cloud',newage:'wave'};
+const genres = {jazz:'잔잔한 재즈',ballad:'서정적인 연주곡',lullaby:'포근한 자장가',classical:'고요한 클래식',ambient:'깊은 앰비언트'};
+const genreIcons = {jazz:'wave',ballad:'heart',lullaby:'moon',classical:'note',ambient:'cloud'};
 const STORAGE = 'goyo.settings.v1';
+const CATALOGUE = 'goyo-selection-v2';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(STORAGE) || '{}'); if (!saved || typeof saved !== 'object') saved = {}; } catch { saved = {}; }
 let tracks = [], byId = new Map(), store, player, activeView = 'browse', activePlaylist = 'favorites';
 let favorites = new Set(Array.isArray(saved.favorites) ? saved.favorites : []);
 let selected = new Set(), playlists = Array.isArray(saved.playlists) ? saved.playlists.slice(0,30) : [];
+let catalogueArchives = [], catalogueBackupSaved = true;
 let selectedGenres = new Set(), search = '', fadeSeconds = [0,15,30,60].includes(saved.fadeSeconds) ? saved.fadeSeconds : 30;
 let deferredInstall, toastTimeout, lastSave = 0, confirmCallback, pendingPlaylistIds = [], shellReady = false;
 let resumePending = saved.last?.id ? saved.last : null;
 let downloadRenderPending;
 
+function trackIds(value) { return Array.isArray(value) ? [...new Set(value.filter(id=>typeof id==='string'&&id.length))] : []; }
+function collectionSnapshot(value = {}) {
+  const last=value.last&&typeof value.last.id==='string'&&value.last.id ? {id:value.last.id,time:Number.isFinite(value.last.time)?Math.max(0,value.last.time):0,ids:trackIds(value.last.ids||[value.last.id])} : null;
+  return {catalogue:typeof value.catalogue==='string'?value.catalogue:'legacy',favorites:trackIds(value.favorites),playlists:(Array.isArray(value.playlists)?value.playlists:[]).filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.ids)).map((p,i)=>({id:typeof p.id==='string'?p.id:`list-${i}`,name:p.name,ids:trackIds(p.ids)})),last};
+}
+function mergeArchives(...groups) {
+  const seen=new Set(), result=[];
+  for(const group of groups)for(const value of Array.isArray(group)?group:[]) {
+    if(!value||typeof value!=='object'||!Array.isArray(value.favorites)||!Array.isArray(value.playlists))continue;
+    const snapshot=collectionSnapshot(value),key=JSON.stringify(snapshot);
+    if(seen.has(key))continue;seen.add(key);
+    result.push({...snapshot,archivedAt:typeof value.archivedAt==='string'?value.archivedAt:new Date().toISOString()});
+  }
+  return result;
+}
+function migrateCollection(value, available, retainedArchives = []) {
+  const snapshot=collectionSnapshot(value);
+  const referenced=[...snapshot.favorites,...snapshot.playlists.flatMap(p=>p.ids),...(snapshot.last?[snapshot.last.id,...snapshot.last.ids]:[])];
+  const hasMissing=referenced.some(id=>!available.has(id));
+  const archives=mergeArchives(retainedArchives,value.catalogueArchives,hasMissing?[snapshot]:[]);
+  const last=snapshot.last&&available.has(snapshot.last.id) ? {...snapshot.last,ids:snapshot.last.ids.filter(id=>available.has(id))} : null;
+  if(last&&!last.ids.includes(last.id))last.ids.unshift(last.id);
+  return {favorites:snapshot.favorites.filter(id=>available.has(id)),playlists:snapshot.playlists.slice(0,30).map(p=>({...p,name:p.name.slice(0,40),ids:p.ids.filter(id=>available.has(id))})),last,archives,hasMissing};
+}
+function currentLast(s=player?.snapshot()) { return s?.track ? {id:s.track.id,time:s.currentTime,ids:s.queue.map(t=>t.id)} : resumePending; }
+function renderCatalogueNotice() {
+  const notice=$('catalogueNotice');if(!notice)return;
+  notice.hidden=!catalogueArchives.length;
+  notice.textContent=catalogueBackupSaved?'음악 컬렉션이 새로워졌어요. 새 곡은 다시 저장해 주세요. 이전 목록은 백업에 보관했어요.':'이전 목록을 기기에 저장하지 못했어요. 사용 안내에서 백업 파일을 받아 주세요.';
+  $('archiveBackupNote').hidden=!catalogueArchives.length;
+}
+function createBackup() {
+  return {app:'goyo',version:2,catalogue:CATALOGUE,exportedAt:new Date().toISOString(),favorites:[...favorites],playlists,last:currentLast(),catalogueArchives};
+}
+function prepareBackup(value) {
+  if(!value||value.app!=='goyo'||![1,2].includes(value.version)||!Array.isArray(value.favorites)||!Array.isArray(value.playlists))throw new Error('고요에서 내보낸 목록 파일을 선택해 주세요.');
+  return {...migrateCollection(value,byId,catalogueArchives),restoreLast:Object.hasOwn(value,'last')};
+}
 function toast(text) { $('toast').textContent=text; $('toast').hidden=false; clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>{$('toast').hidden=true;},4500); }
 function persist() {
   const s = player?.snapshot();
-  const value = {version:1,favorites:[...favorites],playlists,fadeSeconds,volume:s?.volume ?? saved.volume ?? .4,shuffle:s?.shuffle ?? saved.shuffle ?? false,repeat:s?.repeat ?? saved.repeat ?? 'all',last:s?.track ? {id:s.track.id,time:s.currentTime,ids:s.queue.map(t=>t.id)} : resumePending,timer:s?.timer || null};
-  try {localStorage.setItem(STORAGE,JSON.stringify(value));} catch {if(!saved.storageWarning){toast('설정을 저장하지 못했어요. 기기 저장공간을 확인해 주세요.');saved.storageWarning=true;}}
+  const value = {version:1,catalogue:CATALOGUE,favorites:[...favorites],playlists,catalogueArchives,fadeSeconds,volume:s?.volume ?? saved.volume ?? .4,shuffle:s?.shuffle ?? saved.shuffle ?? false,repeat:s?.repeat ?? saved.repeat ?? 'all',last:currentLast(s),timer:s?s.timer||null:saved.timer||null};
+  try {localStorage.setItem(STORAGE,JSON.stringify(value));catalogueBackupSaved=true;} catch {catalogueBackupSaved=false;if(!saved.storageWarning){toast('설정을 저장하지 못했어요. 기기 저장공간을 확인해 주세요.');saved.storageWarning=true;}}
+  renderCatalogueNotice();
 }
 function showDialog(id) {const d=$(id); if(d && !d.open)d.showModal();}
 function confirmAction(title,text,callback) { $('confirmTitle').textContent=title;$('confirmText').textContent=text;confirmCallback=callback;showDialog('confirmDialog'); }
@@ -35,7 +76,7 @@ function getVisibleTracks() {
   }
   if(activeView==='offline') result=result.filter(t=>store?.has(t.id));
   if(selectedGenres.size) result=result.filter(t=>selectedGenres.has(t.genre));
-  if(search) result=result.filter(t=>`${t.title} ${t.description} ${genres[t.genre]}`.toLowerCase().includes(search));
+  if(search) result=result.filter(t=>`${t.title} ${t.composer} ${t.description} ${genres[t.genre]}`.toLowerCase().includes(search));
   return result;
 }
 function selectedTracks() {return [...selected].map(id=>byId.get(id)).filter(Boolean);}
@@ -71,7 +112,7 @@ function renderTracks() {
     }
     $('trackList').innerHTML=`<div class="empty-state">${icon(activeView==='offline'?'download':'note')}<h3>${heading}</h3><p>${desc}</p>${button}</div>`;
   } else {
-    $('trackList').innerHTML=visible.map(t=>`<div class="track-row ${selected.has(t.id)?'selected':''}" data-track="${t.id}"><input type="checkbox" class="track-select" data-id="${t.id}" aria-label="${escape(t.title)} 선택" ${selected.has(t.id)?'checked':''}><div class="track-main"><button class="track-cover genre-${t.genre}" data-play="${t.id}" aria-label="${escape(t.title)} 재생">${icon(genreIcons[t.genre],'cover-icon')}${icon('play','cover-play')}</button><div class="track-text"><button class="track-name" data-play="${t.id}">${escape(t.title)}</button><span class="track-sub">${genres[t.genre]}</span></div></div><span class="track-genre">${genres[t.genre]}</span><span class="track-duration">${fmt(t.duration)}</span><div class="track-actions"><button class="icon-btn ${favorites.has(t.id)?'liked':''}" data-favorite="${t.id}" aria-label="${escape(t.title)} 좋아요${favorites.has(t.id)?' 해제':''}" aria-pressed="${favorites.has(t.id)}">${icon('heart')}</button><button class="icon-btn ${store?.has(t.id)?'downloaded':''}" data-download="${t.id}" aria-label="${escape(t.title)} ${store?.has(t.id)?'저장됨 · 삭제':'오프라인 저장'}" title="${store?.has(t.id)?'기기 저장됨':'오프라인 저장'}">${icon(store?.has(t.id)?'check':'download')}</button></div></div>`).join('');
+    $('trackList').innerHTML=visible.map(t=>`<div class="track-row ${selected.has(t.id)?'selected':''}" data-track="${t.id}"><input type="checkbox" class="track-select" data-id="${t.id}" aria-label="${escape(t.title)} 선택" ${selected.has(t.id)?'checked':''}><div class="track-main"><button class="track-cover genre-${t.genre}" data-play="${t.id}" aria-label="${escape(t.title)} 재생">${icon(genreIcons[t.genre],'cover-icon')}${icon('play','cover-play')}</button><div class="track-text"><button class="track-name" data-play="${t.id}" title="${escape(t.title)}">${escape(t.title)}</button><span class="track-sub" title="작곡 ${escape(t.composer)}">${escape(t.composer)}</span></div></div><span class="track-genre">${genres[t.genre]}</span><span class="track-duration">${fmt(t.duration)}</span><div class="track-actions"><button class="icon-btn ${favorites.has(t.id)?'liked':''}" data-favorite="${t.id}" aria-label="${escape(t.title)} 좋아요${favorites.has(t.id)?' 해제':''}" aria-pressed="${favorites.has(t.id)}">${icon('heart')}</button><button class="icon-btn ${store?.has(t.id)?'downloaded':''}" data-download="${t.id}" aria-label="${escape(t.title)} ${store?.has(t.id)?'저장됨 · 삭제':'오프라인 저장'}" title="${store?.has(t.id)?'기기 저장됨':'오프라인 저장'}">${icon(store?.has(t.id)?'check':'download')}</button></div></div>`).join('');
   }
   updateSelection();updateTrackPlaying();
 }
@@ -109,14 +150,15 @@ async function togglePlayback() {
 function renderPlayer(s) {
   const t=s.track;
   $('nowTitle').textContent=t?.title || (resumePending?`${byId.get(resumePending.id)?.title || '지난 음악'} 다시 듣기`:'오늘 밤의 첫 곡을 골라보세요');
-  $('nowMeta').textContent=t?`${genres[t.genre]}${store.has(t.id)?' · 기기 저장됨':''}`:'작은 음악이 함께할게요.';
+  $('nowMeta').textContent=t?`${t.composer} · ${genres[t.genre]}${store.has(t.id)?' · 기기 저장됨':''}`:'작은 음악이 함께할게요.';
+  $('nowTitle').title=$('nowTitle').textContent;$('nowMeta').title=$('nowMeta').textContent;
   $('playerArt').className=`mini-art genre-${t?.genre||'lullaby'}`;$('playerArt').innerHTML=icon(t?genreIcons[t.genre]:'moon');
   for(const id of ['playBtn','nightPlay']){$(id).innerHTML=s.state==='loading'?'<span class="loading-spinner" style="width:18px;height:18px;margin:0"></span>':icon(s.playing?'pause':'play');$(id).setAttribute('aria-label',s.playing?'일시정지':'재생');}
   $('nowFavorite').disabled=!t;$('nowFavorite').classList.toggle('liked',!!t&&favorites.has(t.id));$('nowFavorite').setAttribute('aria-pressed',String(!!t&&favorites.has(t.id)));
   $('shuffleBtn').classList.toggle('active',s.shuffle);$('shuffleBtn').setAttribute('aria-pressed',String(s.shuffle));$('shuffleBtn').setAttribute('aria-label',`무작위 재생 ${s.shuffle?'켜짐':'꺼짐'}`);
   $('repeatBtn').classList.toggle('active',s.repeat!=='off');$('repeatBtn').setAttribute('aria-label',{all:'전체 반복',one:'한 곡 반복',off:'반복 끄기'}[s.repeat]);$('repeatBtn').title={all:'전체 반복',one:'한 곡 반복',off:'반복 끄기'}[s.repeat];$('repeatOne').hidden=s.repeat!=='one';
   $('volume').value=Math.round(s.volume*100);$('nightVolume').value=Math.round(s.volume*100);
-  $('nightTitle').textContent=t?.title||'고요한 밤을 준비해요';$('nightMeta').textContent=t?`${genres[t.genre]}`:'음악을 선택하고 편안히 쉬세요.';
+  $('nightTitle').textContent=t?.title||'고요한 밤을 준비해요';$('nightMeta').textContent=t?`${t.composer} · ${genres[t.genre]}`:'음악을 선택하고 편안히 쉬세요.';
   $('nightShuffle').classList.toggle('active',s.shuffle);$('nightShuffle').setAttribute('aria-pressed',String(s.shuffle));
   $('nightRepeat').classList.toggle('active',s.repeat!=='off');$('nightRepeat').setAttribute('aria-label',{all:'전체 반복',one:'한 곡 반복',off:'반복 끄기'}[s.repeat]);$('nightRepeatLabel').textContent={all:'전체 반복',one:'한 곡 반복',off:'반복 끄기'}[s.repeat];
   $('playerState').textContent=s.state==='loading'?'음악을 불러오는 중':s.playing?'재생 중':s.state==='error'?'재생 오류':t?'일시정지':'재생 준비';
@@ -135,13 +177,13 @@ function setTimer(minutes) {if(!player)return;if(minutes===0)player.clearTimer()
 function cycleRepeat(){const s=player.snapshot();const next={all:'one',one:'off',off:'all'}[s.repeat];player.setRepeat(next);toast({all:'목록 전체를 반복합니다.',one:'현재 한 곡을 반복합니다.',off:'목록을 한 번 듣고 멈춥니다.'}[next]);}
 function renderQueue(s=player?.snapshot()) {
   if(!s)return;$('queueInfo').textContent=`${s.queue.length}곡 · ${s.shuffle?'무작위':'목록 순서'} · ${{all:'전체 반복',one:'한 곡 반복',off:'반복 없음'}[s.repeat]}`;
-  $('queueList').innerHTML=s.queue.length?s.queue.map((t,i)=>`<button class="queue-item ${i===s.queueIndex?'active':''}" data-queue="${t.id}"><span>${i===s.queueIndex?'♪ ':''}${escape(t.title)}</span><span>${genres[t.genre]} · ${fmt(t.duration)}</span></button>`).join(''):'<div class="empty-state"><h3>아직 재생 중인 목록이 없어요.</h3></div>';
+  $('queueList').innerHTML=s.queue.length?s.queue.map((t,i)=>`<button class="queue-item ${i===s.queueIndex?'active':''}" data-queue="${t.id}"><span>${i===s.queueIndex?'♪ ':''}${escape(t.title)}<small class="queue-composer">${escape(t.composer)}</small></span><span>${fmt(t.duration)}</span></button>`).join(''):'<div class="empty-state"><h3>아직 재생 중인 목록이 없어요.</h3></div>';
 }
 function renderOffline(s=store?.snapshot()) {
   if(!s)return;$('navOfflineCount').textContent=s.storedCount;
   $('offlineDetail').textContent=`전체 ${tracks.length}곡 중 ${s.storedCount}곡 저장됨 · ${mb(s.storedBytes)}`;
-  $('teaserSize').textContent=s.storedCount===tracks.length?`56곡 저장 완료 · ${mb(s.storedBytes)}`:`56곡 전체 약 ${mb(tracks.reduce((sum,t)=>sum+t.bytes,0))}`;
-  for(const id of ['downloadAll','downloadAllHero']){$(id).disabled=s.downloading||s.storedCount===tracks.length;$(id).textContent=s.storedCount===tracks.length?'전체 음악 저장 완료':s.downloading?'음악 저장 중…':id==='downloadAll'?'56곡 모두 저장':'전체 음악 저장';}
+  $('teaserSize').textContent=s.storedCount===tracks.length?`${tracks.length}곡 저장 완료 · ${mb(s.storedBytes)}`:`${tracks.length}곡 전체 약 ${mb(tracks.reduce((sum,t)=>sum+t.bytes,0))}`;
+  for(const id of ['downloadAll','downloadAllHero']){$(id).disabled=s.downloading||s.storedCount===tracks.length;$(id).textContent=s.storedCount===tracks.length?'전체 음악 저장 완료':s.downloading?'음악 저장 중…':id==='downloadAll'?`${tracks.length}곡 모두 저장`:'전체 음악 저장';}
   $('downloadSelected').disabled=s.downloading;$('cancelDownload').hidden=!s.downloading;
   $('downloadProgress').hidden=!(s.downloading||s.total);
   $('downloadLabel').textContent=s.downloading?`${s.completed} / ${s.total}곡 저장 중 · ${mb(s.bytes)}`:s.cancelled?`저장 중단 · ${s.completed}곡 보관됨`:s.failed?`${s.completed}곡 저장 · ${s.failed}곡 다시 저장 필요`:`${s.completed}곡 저장 완료`;
@@ -198,16 +240,28 @@ function bind() {
   $('customTimerForm').onsubmit=e=>{e.preventDefault();const min=Number($('customMinutes').value);if(min>=1&&min<=720){setTimer(min);$('timerDialog').close();}};
   $('fadeSeconds').value=fadeSeconds;$('fadeSeconds').onchange=e=>{fadeSeconds=Number(e.target.value);if(player.timer)player.setTimer(Math.max(.001,(player.timer.deadline-Date.now())/60000),fadeSeconds);persist();};
   $('clearTimer').onclick=()=>{setTimer(0);$('timerDialog').close();};
-  $('startNight').onclick=async()=>{const calm=tracks.filter(t=>['lullaby','ambient','ballad','newage'].includes(t.genre));if(await playList(calm,true)){setTimer(45);showDialog('nightDialog');}};
+  $('startNight').onclick=async()=>{const calm=tracks.filter(t=>['lullaby','ambient','ballad'].includes(t.genre));if(await playList(calm,true)){setTimer(45);showDialog('nightDialog');}};
   $('downloadAllHero').onclick=()=>{setView('offline');download(tracks);};$('downloadAll').onclick=()=>download(tracks);$('downloadSelected').onclick=()=>download(selectedTracks());$('cancelDownload').onclick=()=>store.cancel();
   $('persistBtn').onclick=async()=>{const result=await navigator.storage?.persist?.().catch(()=>false);toast(result?'기기에 저장한 음악을 유지하도록 허용됐어요.':'자동 유지가 허용되지 않았어요. 저장한 곡은 사용할 수 있지만 기기가 공간을 회수할 수 있어요.');updateStorage();};
-  $('clearDownloads').onclick=()=>{if(!store.list().length){toast('저장한 음원이 없어요.');return;}confirmAction('저장한 음원 비우기',`${store.list().length}곡의 다운로드를 이 기기에서 지웁니다. 좋아요와 플레이리스트는 유지됩니다.`,async()=>{await store.clear();renderTracks();renderOffline();await updateStorage();toast('저장한 음원을 비웠어요.');});};
+  $('clearDownloads').onclick=()=>{confirmAction('저장한 음원 비우기','이 앱에 저장한 음원(교체 전 음악 포함)을 이 기기에서 지웁니다. 좋아요와 플레이리스트는 유지됩니다.',async()=>{await store.clear();renderTracks();renderOffline();await updateStorage();toast('저장한 음원을 비웠어요.');});};
   $('confirmAction').onclick=async()=>{const fn=confirmCallback;confirmCallback=null;$('confirmDialog').close();try{await fn?.();}catch(e){toast(e.message);}};
-  for(const id of ['aboutBtn','creditsBtn','mobileMore'])$(id).onclick=()=>showDialog('aboutDialog');
+  for(const id of ['aboutBtn','mobileMore'])$(id).onclick=()=>showDialog('aboutDialog');
   $('installBtn').onclick=$('installDialogBtn').onclick=install;
   $('queueList').onclick=e=>{const b=e.target.closest('[data-queue]');if(b)playList(player.snapshot().queue,player.shuffle,b.dataset.queue);};
-  $('exportSettings').onclick=()=>{persist();const blob=new Blob([JSON.stringify({app:'goyo',version:1,favorites:[...favorites],playlists},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='goyo-playlists.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('내 목록 백업 파일을 만들었어요.');};
-  $('importSettings').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>1000000)throw new Error('백업 파일이 너무 큽니다.');const value=JSON.parse(await file.text());if(value.app!=='goyo'||value.version!==1||!Array.isArray(value.favorites)||!Array.isArray(value.playlists))throw new Error('고요에서 내보낸 목록 파일을 선택해 주세요.');const incoming=value.playlists.slice(0,30).filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.ids)).map((p,i)=>({id:`restore-${Date.now()}-${i}`,name:p.name.slice(0,40),ids:[...new Set(p.ids.filter(id=>byId.has(id)))].slice(0,56)}));confirmAction('백업 목록 복원',`좋아요 ${value.favorites.filter(id=>byId.has(id)).length}곡, 플레이리스트 ${incoming.length}개로 현재 목록을 교체합니다.`,()=>{favorites=new Set(value.favorites.filter(id=>byId.has(id)));playlists=incoming;activePlaylist='favorites';persist();renderPlaylists();renderTracks();toast('내 음악 목록을 복원했어요.');});}catch(error){toast(error.message);}e.target.value='';};
+  $('exportSettings').onclick=()=>{persist();const blob=new Blob([JSON.stringify(createBackup(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='goyo-playlists.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('이전 보관 목록을 포함한 백업 파일을 만들었어요.');};
+  $('importSettings').onchange=async e=>{
+    const file=e.target.files?.[0];if(!file)return;
+    try {
+      if(file.size>5000000)throw new Error('백업 파일이 너무 큽니다.');
+      const incoming=prepareBackup(JSON.parse(await file.text()));
+      const archiveMessage=incoming.hasMissing?' 현재 컬렉션에 없는 곡의 목록은 이전 백업에 보관합니다.':incoming.archives.length?' 이전 보관 목록도 함께 유지됩니다.':'';
+      confirmAction('백업 목록 복원',`좋아요 ${incoming.favorites.length}곡, 플레이리스트 ${incoming.playlists.length}개로 현재 목록을 교체합니다.${archiveMessage}`,()=>{
+        favorites=new Set(incoming.favorites);playlists=incoming.playlists.map((p,i)=>({...p,id:`restore-${Date.now()}-${i}`}));catalogueArchives=incoming.archives;
+        if(incoming.restoreLast&&!player.track)resumePending=incoming.last;
+        activePlaylist='favorites';persist();renderPlaylists();renderTracks();renderPlayer(player.snapshot());toast('내 음악 목록을 복원했어요.');
+      });
+    }catch(error){toast(error.message);}e.target.value='';
+  };
   window.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();togglePlayback();}});
 }
 async function init() {
@@ -216,15 +270,17 @@ async function init() {
   // A visible full player opens from the album cover on narrow screens.
   const tools=document.createElement('div');tools.className='night-extra';tools.innerHTML=`<div><button id="nightShuffle" class="icon-btn" aria-label="무작위 재생" aria-pressed="false">${icon('shuffle')}</button><button id="nightRepeat" class="text-button">${icon('repeat')}<span id="nightRepeatLabel">전체 반복</span></button><button id="nightQueue" class="icon-btn" aria-label="재생 대기목록">${icon('list')}</button></div><label for="nightVolume">${icon('volume')}<input id="nightVolume" type="range" min="0" max="100" value="40" aria-label="음악 음량"></label>`;$('nightTimer').before(tools);
   try {
-    const r=await fetch('./tracks.json');if(!r.ok)throw new Error('목록 응답 오류');tracks=await r.json();if(!Array.isArray(tracks)||tracks.length<50||tracks.some(t=>!t.id||!t.src||!genres[t.genre]||t.duration>180))throw new Error('음악 목록 확인 실패');
-    byId=new Map(tracks.map(t=>[t.id,t]));favorites=new Set([...favorites].filter(id=>byId.has(id)));
-    playlists=playlists.filter(p=>p&&typeof p.name==='string'&&Array.isArray(p.ids)).map(p=>({...p,name:p.name.slice(0,40),ids:[...new Set(p.ids.filter(id=>byId.has(id)))]}));
-    if(resumePending&&!byId.has(resumePending.id))resumePending=null;
+    const r=await fetch('./tracks.json');if(!r.ok)throw new Error('목록 응답 오류');tracks=await r.json();if(!Array.isArray(tracks)||tracks.length<50||tracks.some(t=>!t||!t.id||!t.src||!t.title||!t.composer||!genres[t.genre]||!Number.isFinite(t.duration)||t.duration<=0||t.duration>180||!Number.isFinite(t.bytes)||t.bytes<=0))throw new Error('음악 목록 확인 실패');
+    byId=new Map(tracks.map(t=>[t.id,t]));if(byId.size!==tracks.length)throw new Error('음악 목록 중복');
+    const collection=migrateCollection(saved,byId);favorites=new Set(collection.favorites);playlists=collection.playlists;resumePending=collection.last;catalogueArchives=collection.archives;
+    // The old snapshot and new active lists are saved in one atomic storage write.
+    persist();
     store=new OfflineStore(tracks);player=new SleepPlayer({offlineStore:store,volume:Number.isFinite(saved.volume)?Math.max(0,Math.min(1,saved.volume)):.4});
     player.audio.id='audioPlayer';player.audio.hidden=true;player.audio.setAttribute('aria-hidden','true');document.body.append(player.audio);
     player.setShuffle(!!saved.shuffle);player.setRepeat(['off','all','one'].includes(saved.repeat)?saved.repeat:'all');
     bind();renderFilters();renderTracks();renderPlaylists();renderPlayer(player.snapshot());renderTimer(player.snapshot());
-    $('librarySummary').textContent=`고요 오리지널 ${tracks.length}곡 · 디지털 악기 편곡 · 모두 3분 이내`;
+    $('librarySummary').textContent=`고요 셀렉션 ${tracks.length}곡 · 모두 3분 이내`;
+    $('musicStoryTitle').textContent=`고요 셀렉션 ${tracks.length}곡의 음악 이야기`;$('helpDownloadAll').textContent=`${tracks.length}곡 모두 저장`;
     for(const type of ['state','track','duration'])player.addEventListener(type,e=>renderPlayer(e.detail));
     player.addEventListener('time',e=>updateTime(e.detail));player.addEventListener('timer',e=>renderTimer(e.detail));
     player.addEventListener('timerend',()=>{persist();toast('설정한 시간이 되어 음악을 멈췄어요. 편안한 밤 보내세요.');});

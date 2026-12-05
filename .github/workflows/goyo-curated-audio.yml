@@ -1,12 +1,6 @@
 name: Prepare licensed Goyo selection
 
 on:
-  push:
-    branches: [goyo-music-refresh]
-    paths:
-      - 'goyo-project/curation_manifest.json'
-      - 'goyo-project/build_curated_music.py'
-      - '.github/workflows/goyo-curated-audio.yml'
   workflow_dispatch:
 
 permissions:

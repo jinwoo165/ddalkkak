@@ -361,7 +361,7 @@ export class SleepPlayer extends EventTarget {
     const media = globalThis.navigator?.mediaSession;
     if (!media || !globalThis.MediaMetadata || !this.track) return;
     media.metadata = new MediaMetadata({
-      title: this.track.title, artist: '고요', album: '잠들기 좋은 음악',
+      title: this.track.title, artist: this.track.composer || '고요', album: '고요 셀렉션',
       artwork: [192, 512].map(size => ({
         src: new URL(`icons/icon-${size}.png`, this.baseURL).href,
         sizes: `${size}x${size}`, type: 'image/png',
