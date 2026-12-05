@@ -13,8 +13,8 @@
     "keyMidi": 60,
     "meter": "3/4",
     "seed": 9744,
-    "bytes": 1096719,
-    "sha256": "d4ba9ada7c4e320781b4dbaac8e6ba74ab994b38a5a3e6423053b5bd84304ba6"
+    "bytes": 877407,
+    "sha256": "01fdcbf91714d66ee5fac72391943adbfd5f420fafa3f772d60a8728797f019d"
   },
   {
     "id": "goyo-002",
@@ -30,8 +30,8 @@
     "keyMidi": 62,
     "meter": "4/4",
     "seed": 10015,
-    "bytes": 1022916,
-    "sha256": "80b445c042eb0e6e08f3ecf9ecc8e8b87218e87ce125800cb1a04469c570cd6e"
+    "bytes": 818364,
+    "sha256": "ca17f14400577efc22aed5647197e67c1da8d9f274056ee6b509297e36ef1781"
   },
   {
     "id": "goyo-003",
@@ -47,8 +47,8 @@
     "keyMidi": 65,
     "meter": "4/4",
     "seed": 10286,
-    "bytes": 1053516,
-    "sha256": "16b1c12b01358f2bc4fa0d6f492028e834e2f3ee3dc6c8fcddc75bc1b9ba01ee"
+    "bytes": 842844,
+    "sha256": "d800ceb6234273ac5d058aa2aa58d2ce7f867fbf49f54efdbdedb1bda54431e7"
   },
   {
     "id": "goyo-004",
@@ -64,8 +64,8 @@
     "keyMidi": 57,
     "meter": "4/4",
     "seed": 10557,
-    "bytes": 1229552,
-    "sha256": "d03c2632f2e7c03df2d6da50b86963a1f0e5f0363902523ef8a8816f428192d4"
+    "bytes": 983672,
+    "sha256": "2b1e66922935842243c6988824cdee8504e3d58cece72abc0a7dfb5c7ce5af3b"
   },
   {
     "id": "goyo-005",
@@ -81,8 +81,8 @@
     "keyMidi": 55,
     "meter": "3/4",
     "seed": 10828,
-    "bytes": 990512,
-    "sha256": "ef2eb1c268513665c2a137ec333b06e5e075f834a04e8e234299128bc2beb67c"
+    "bytes": 792440,
+    "sha256": "4fe505a0b39d983ca2120a2ba04216b8c9094438d69693e62b6bdf08a80fed34"
   },
   {
     "id": "goyo-006",
@@ -98,8 +98,8 @@
     "keyMidi": 59,
     "meter": "4/4",
     "seed": 11099,
-    "bytes": 1136669,
-    "sha256": "8c9b69015b9d870a3bf0b9c6846bb448c62297b6556c993ba81e6f2b31b8d8fb"
+    "bytes": 909365,
+    "sha256": "44a5fd30e3f45bfdb2ff0f0b6749149d336a3490a2e5dad78a0c013220577bc1"
   },
   {
     "id": "goyo-007",
@@ -115,8 +115,8 @@
     "keyMidi": 64,
     "meter": "3/4",
     "seed": 11370,
-    "bytes": 1057116,
-    "sha256": "0ab248ea15694ad587c85564eef13775df3e813f1171df3a2dfea5cb58adec73"
+    "bytes": 845724,
+    "sha256": "5b5486ac8fea6bc441cbf05bc250e2d9d85180236079bc17a661817ce7e1a865"
   },
   {
     "id": "goyo-008",
@@ -132,8 +132,8 @@
     "keyMidi": 65,
     "meter": "3/4",
     "seed": 11641,
-    "bytes": 1057469,
-    "sha256": "176ee9918390e56632dc8024c9caefaa0c2e1f80e60c9c70bc7b79effed98f3b"
+    "bytes": 846005,
+    "sha256": "4bc0aff5d572785662ed376949569e52b1ddbb4b6fe273b6954751ac3dc13840"
   },
   {
     "id": "goyo-009",
@@ -141,7 +141,7 @@
     "instrument": "saxophone",
     "genre": "jazz",
     "bpm": 60,
-    "duration": 98.388,
+    "duration": 98.424,
     "src": "assets/audio/goyo-009.mp3",
     "description": "색소폰의 부드러운 선율로 채운 슬로 재즈",
     "composer": "고요 오리지널",
@@ -149,8 +149,8 @@
     "keyMidi": 57,
     "meter": "4/4",
     "seed": 11912,
-    "bytes": 984400,
-    "sha256": "d221d01048159088546741b631f8f69b4a54cd04b97110dc6138af34371e67b9"
+    "bytes": 787840,
+    "sha256": "c52c8a47d2c9e7fb19f305b98275cb3779912a93b9e193c278eb9f62017dfebd"
   },
   {
     "id": "goyo-010",
@@ -158,7 +158,7 @@
     "instrument": "saxophone",
     "genre": "jazz",
     "bpm": 58,
-    "duration": 101.808,
+    "duration": 101.736,
     "src": "assets/audio/goyo-010.mp3",
     "description": "색소폰의 부드러운 선율로 채운 슬로 재즈",
     "composer": "고요 오리지널",
@@ -166,8 +166,8 @@
     "keyMidi": 55,
     "meter": "4/4",
     "seed": 12183,
-    "bytes": 1018596,
-    "sha256": "3568f978a052ba81a45e0cae8fc56779e5ed23009444ce26562d216e4100e823"
+    "bytes": 814332,
+    "sha256": "422c6880c5b6c1397ad5d071b7512f813da3efafae668fcd7741c582a1b3d67c"
   },
   {
     "id": "goyo-011",
@@ -183,8 +183,8 @@
     "keyMidi": 59,
     "meter": "4/4",
     "seed": 12454,
-    "bytes": 1180233,
-    "sha256": "50160732fe2ef03f31d4c35ee2f0cef1ee55bac43fae972b5bd7de1d268644b4"
+    "bytes": 944217,
+    "sha256": "2911ca17bf2341984830f23e84b3983b0831a2ee3bd92060fffa8cc55c284685"
   },
   {
     "id": "goyo-012",
@@ -192,7 +192,7 @@
     "instrument": "saxophone",
     "genre": "jazz",
     "bpm": 62,
-    "duration": 95.688,
+    "duration": 95.724,
     "src": "assets/audio/goyo-012.mp3",
     "description": "색소폰의 부드러운 선율로 채운 슬로 재즈",
     "composer": "고요 오리지널",
@@ -200,8 +200,8 @@
     "keyMidi": 64,
     "meter": "3/4",
     "seed": 12725,
-    "bytes": 957400,
-    "sha256": "49b04d784b37412df538ba331c1bce9cf2c91e2ff4a14226f218b84ab80191b1"
+    "bytes": 766240,
+    "sha256": "4646bcc21c465922092f4710f339e70d03ed5e1ebbf4f71a222e38fd3c44639a"
   },
   {
     "id": "goyo-013",
@@ -217,8 +217,8 @@
     "keyMidi": 60,
     "meter": "4/4",
     "seed": 12996,
-    "bytes": 1091319,
-    "sha256": "9e5a88af976b24e9ca5c0180fb4594bfbe2a13aff094dc25c52ad4bcae421264"
+    "bytes": 873087,
+    "sha256": "50c4fcdebab170f98a7b63434434e0ce1467a3be074fd8c87c0aa48f32cd468f"
   },
   {
     "id": "goyo-014",
@@ -234,8 +234,8 @@
     "keyMidi": 62,
     "meter": "3/4",
     "seed": 13267,
-    "bytes": 1020398,
-    "sha256": "7c137477b91351350a4f291fc46c214cbb1e1e6a50e9132c2ceda905ceac2cfa"
+    "bytes": 816350,
+    "sha256": "b99074e322f3ec3f5f2a80dda94db427361f2db35b594242867ad76803e0c8c5"
   },
   {
     "id": "goyo-015",
@@ -243,7 +243,7 @@
     "instrument": "harp",
     "genre": "lullaby",
     "bpm": 58,
-    "duration": 101.916,
+    "duration": 101.988,
     "src": "assets/audio/goyo-015.mp3",
     "description": "하프의 부드러운 선율로 채운 자장가",
     "composer": "고요 오리지널",
@@ -251,8 +251,8 @@
     "keyMidi": 55,
     "meter": "3/4",
     "seed": 13538,
-    "bytes": 1019672,
-    "sha256": "32210204c87dd12122733e681db108471426e87b5af8138035a1e63fc6dd215e"
+    "bytes": 816344,
+    "sha256": "dc314cec439e92a04e62d992344e94599741a2258ed34828955574aae319cffc"
   },
   {
     "id": "goyo-016",
@@ -268,8 +268,8 @@
     "keyMidi": 59,
     "meter": "4/4",
     "seed": 13809,
-    "bytes": 953792,
-    "sha256": "e8750ea43e6ea86de6300fa6dc9718ce7c297225186c50f2e6faafc2a1c844b8"
+    "bytes": 763064,
+    "sha256": "e42dd97f8058e1c3e657ff7162b9eae161cecd8b28c2272aabe43badeb130aa6"
   },
   {
     "id": "goyo-017",
@@ -285,8 +285,8 @@
     "keyMidi": 64,
     "meter": "4/4",
     "seed": 14080,
-    "bytes": 982963,
-    "sha256": "c14c387c9836a0070eff82a26407fd79cd4ba2129dcff22a40574a3681eb905c"
+    "bytes": 786403,
+    "sha256": "c7651f17e9cdf6e3baeb8b2bfa4376888ee786e754d41ccacc2c7da7315143a0"
   },
   {
     "id": "goyo-018",
@@ -294,7 +294,7 @@
     "instrument": "harp",
     "genre": "ambient",
     "bpm": 52,
-    "duration": 113.508,
+    "duration": 113.544,
     "src": "assets/audio/goyo-018.mp3",
     "description": "하프의 부드러운 선율로 채운 앰비언트",
     "composer": "고요 오리지널",
@@ -302,8 +302,8 @@
     "keyMidi": 60,
     "meter": "4/4",
     "seed": 14351,
-    "bytes": 1135593,
-    "sha256": "359ffe685bfc18b0382174ad9061b5ab1b9dca4574c04ec552d1af8594cf1b9d"
+    "bytes": 908793,
+    "sha256": "d89865dad7d928ff6ad845c6ad8df53fc487f1785a3ec28ddc57923541c2e541"
   },
   {
     "id": "goyo-019",
@@ -319,8 +319,8 @@
     "keyMidi": 62,
     "meter": "3/4",
     "seed": 14622,
-    "bytes": 926432,
-    "sha256": "310b30eb577e3011eed59ee8fa72d4f50ade485685ecae1bafe66d0ee4d4aa1c"
+    "bytes": 741176,
+    "sha256": "b105d0d7a51becfb6c7c9e68d884f785f73b5fea2723a70a5dcffb4166c3a678"
   },
   {
     "id": "goyo-020",
@@ -336,8 +336,8 @@
     "keyMidi": 65,
     "meter": "4/4",
     "seed": 14893,
-    "bytes": 1052795,
-    "sha256": "73ec3be89c7e2d3faaa928ee64eac6d2f5f16e4d4cf7927b6c0138ec7e0d25bc"
+    "bytes": 842267,
+    "sha256": "fc9a6c73a1e8cca850b17abc114550186252f5f58322563e8d92f5d97d6e873f"
   },
   {
     "id": "goyo-021",
@@ -353,8 +353,8 @@
     "keyMidi": 57,
     "meter": "3/4",
     "seed": 15164,
-    "bytes": 986562,
-    "sha256": "c8c810ae4facfcdbd0a7b2694dbf097f18d6a483f12939d26668532da39c45e2"
+    "bytes": 789282,
+    "sha256": "8e95ae658c6589154300ad4ef442275758fb531fd0c4d96a198fade25fb53cea"
   },
   {
     "id": "goyo-022",
@@ -370,8 +370,8 @@
     "keyMidi": 64,
     "meter": "3/4",
     "seed": 15435,
-    "bytes": 1094553,
-    "sha256": "ab95ee90d82b34e6915b2e9c2f6d94074c1f4594b348cc76945e800cb3d73dda"
+    "bytes": 875673,
+    "sha256": "3278aa19b6172727614600fb39421fe6ea3f0d10333a4b11d8914ed4a5016087"
   },
   {
     "id": "goyo-023",
@@ -379,7 +379,7 @@
     "instrument": "guitar",
     "genre": "newage",
     "bpm": 58,
-    "duration": 101.916,
+    "duration": 101.952,
     "src": "assets/audio/goyo-023.mp3",
     "description": "기타의 부드러운 선율로 채운 뉴에이지",
     "composer": "고요 오리지널",
@@ -387,8 +387,8 @@
     "keyMidi": 60,
     "meter": "4/4",
     "seed": 15706,
-    "bytes": 1019679,
-    "sha256": "1142612f14dda8d667942ac38cc7547f2f6438c15736a068f8120240b6b0972d"
+    "bytes": 816063,
+    "sha256": "a95e1f2e2cdab3fbd1da7e16fca3937d15bfc32f28498553dd88a988273da3d4"
   },
   {
     "id": "goyo-024",
@@ -404,8 +404,8 @@
     "keyMidi": 62,
     "meter": "4/4",
     "seed": 15977,
-    "bytes": 1054229,
-    "sha256": "5d6b01f1a50ff0e068a15331a3d767ccdc020b03ff7c632365b334463605c3bf"
+    "bytes": 843413,
+    "sha256": "8b0e562d8a135a631128ead95a8103b2653ace11610e8817fcc4af0acf5fe9d8"
   },
   {
     "id": "goyo-025",
@@ -421,8 +421,8 @@
     "keyMidi": 65,
     "meter": "4/4",
     "seed": 16248,
-    "bytes": 1225592,
-    "sha256": "7c1519aaca38511f0d3239d2a58e8fa9b1db8653db1cbaf9a5da2a38dc1fb2a9"
+    "bytes": 980504,
+    "sha256": "0aad0e2e8c32da05cedc358d984aac7bd54f037d1cecaa222132a34df2363bd1"
   },
   {
     "id": "goyo-026",
@@ -438,8 +438,8 @@
     "keyMidi": 57,
     "meter": "3/4",
     "seed": 16519,
-    "bytes": 987272,
-    "sha256": "b7934204b78a1324e791f5865d02b0c4bb55d29cc87438c7cb60cfa9fc5ebc8c"
+    "bytes": 789848,
+    "sha256": "8cd5d926232423ae7ade4b45b7ad218481c3ce3588115e3249f359c2488a6418"
   },
   {
     "id": "goyo-027",
@@ -455,8 +455,8 @@
     "keyMidi": 55,
     "meter": "4/4",
     "seed": 16790,
-    "bytes": 1133079,
-    "sha256": "50197f72113bd6f56998397eddb8fb8bd5b0ae71c291b9f83cc64facae3cb1da"
+    "bytes": 906495,
+    "sha256": "9420fc6cc94f1f22a3e30545b7108052fe15c2c8858e170d71217ee1951a6264"
   },
   {
     "id": "goyo-028",
@@ -472,8 +472,8 @@
     "keyMidi": 59,
     "meter": "3/4",
     "seed": 17061,
-    "bytes": 1056396,
-    "sha256": "8d394cf0e0cdefd19a7703e71c35af7c9a8abea01210b3f35c78547995b412f5"
+    "bytes": 845148,
+    "sha256": "fb9414a91caf649d00bbdddf080970fe0034615de53e4cbeb73b2a7d5c95c474"
   },
   {
     "id": "goyo-029",
@@ -489,8 +489,8 @@
     "keyMidi": 62,
     "meter": "3/4",
     "seed": 17332,
-    "bytes": 1057476,
-    "sha256": "94d42f46fb2a271549d5de840ad37d1ead22a5798bc478130ddd6b9aed075bbe"
+    "bytes": 846012,
+    "sha256": "f87194cea75a700683b0b918e2e85c737fad465b04b70e5b8851e7ad64167b96"
   },
   {
     "id": "goyo-030",
@@ -506,8 +506,8 @@
     "keyMidi": 65,
     "meter": "4/4",
     "seed": 17603,
-    "bytes": 986549,
-    "sha256": "02b05e1b3a2a396ec078ff085b7ce38d7067baef4203c2fc16bc5bc0f36b56e4"
+    "bytes": 789269,
+    "sha256": "59c02fc0ac0a70816ec2939f767b7487d2f7e721a18d3adf9a0c87413d0ad725"
   },
   {
     "id": "goyo-031",
@@ -523,8 +523,8 @@
     "keyMidi": 57,
     "meter": "4/4",
     "seed": 17874,
-    "bytes": 1017516,
-    "sha256": "4a7687a86ff4f70baed4286088f321f8656164ba92359d2962774a04a46dd4c4"
+    "bytes": 814044,
+    "sha256": "7059762c0e1af628dd26c19a033c578ae98d447c578c34a3a9151ac42dc34f6a"
   },
   {
     "id": "goyo-032",
@@ -540,8 +540,8 @@
     "keyMidi": 55,
     "meter": "4/4",
     "seed": 18145,
-    "bytes": 1177362,
-    "sha256": "659fdbe34d05ad47d88db5b9c19af23b9af755dec24a6494cb466aae5eccd0c7"
+    "bytes": 941922,
+    "sha256": "cee3ff372b4c8c315845e64e29eff6559ba376577f425bba9e1f412a3dfba01f"
   },
   {
     "id": "goyo-033",
@@ -557,8 +557,8 @@
     "keyMidi": 59,
     "meter": "3/4",
     "seed": 18416,
-    "bytes": 957396,
-    "sha256": "8ee0a3e102600b8fdc41c63087a30214e7e5a86f47c42ec10c63587842c0d956"
+    "bytes": 765948,
+    "sha256": "0778e1c1eef7c458d6d677341f598c0bd44c49c64adbc70b48981d03d81ed1bf"
   },
   {
     "id": "goyo-034",
@@ -574,8 +574,8 @@
     "keyMidi": 64,
     "meter": "4/4",
     "seed": 18687,
-    "bytes": 1095636,
-    "sha256": "10ebcd45b67cba5a3f4916e9315fa942f8d40a31eed6e025d0bdd8333047c18b"
+    "bytes": 876540,
+    "sha256": "bb10e9eb98b8e72768571bad665e46fc50bcd20a33841afea1be7457ecd874b0"
   },
   {
     "id": "goyo-035",
@@ -591,8 +591,8 @@
     "keyMidi": 60,
     "meter": "3/4",
     "seed": 18958,
-    "bytes": 1021473,
-    "sha256": "54f984f7e2f80aa4d5aa6f871613340ebdd999d244f14d3e889f5a04dfbdb837"
+    "bytes": 817209,
+    "sha256": "699df5512e12515573ecd10ce0dddcd13d08771bb7c3371ea2c66dcf4026a218"
   },
   {
     "id": "goyo-036",
@@ -600,7 +600,7 @@
     "instrument": "cello",
     "genre": "lullaby",
     "bpm": 58,
-    "duration": 101.952,
+    "duration": 101.916,
     "src": "assets/audio/goyo-036.mp3",
     "description": "첼로의 부드러운 선율로 채운 자장가",
     "composer": "고요 오리지널",
@@ -608,8 +608,8 @@
     "keyMidi": 57,
     "meter": "3/4",
     "seed": 19229,
-    "bytes": 1020033,
-    "sha256": "c48822a1350c3a665f118c66f9ad14c86debab719a87a9d23e7b6c9eeed17358"
+    "bytes": 815769,
+    "sha256": "27d6fe0130e108255704e89df492b8ca020c93cd57385e6ac7ced69ebf666587"
   },
   {
     "id": "goyo-037",
@@ -617,7 +617,7 @@
     "instrument": "cello",
     "genre": "classical",
     "bpm": 62,
-    "duration": 95.508,
+    "duration": 95.436,
     "src": "assets/audio/goyo-037.mp3",
     "description": "첼로의 부드러운 선율로 채운 실내악",
     "composer": "고요 오리지널",
@@ -625,8 +625,8 @@
     "keyMidi": 55,
     "meter": "4/4",
     "seed": 19500,
-    "bytes": 955595,
-    "sha256": "cc43ef573593bbbd7092fb654f889181adf70e248f8c3314303ff95f939f42e5"
+    "bytes": 763931,
+    "sha256": "30f1b380b7f564c1c97e5d43826d14fca5052e9d0df93c9b1d373fe2670b8580"
   },
   {
     "id": "goyo-038",
@@ -642,8 +642,8 @@
     "keyMidi": 59,
     "meter": "4/4",
     "seed": 19771,
-    "bytes": 982949,
-    "sha256": "fae1f6db7d7229cbafc8d85ba394c57b9263f20da9ba439a535ed6744065a115"
+    "bytes": 786389,
+    "sha256": "d2b3747b0fd0b5be0b0e85dbefae90102c2f3e6ede46963f8dc931e12ba28a02"
   },
   {
     "id": "goyo-039",
@@ -659,8 +659,8 @@
     "keyMidi": 64,
     "meter": "4/4",
     "seed": 20042,
-    "bytes": 1133799,
-    "sha256": "81916d551c791c2125ef6708390013770240bbefc4c0c1bb3d6abd90932f7b8e"
+    "bytes": 907071,
+    "sha256": "651fe3e9ac9f84d79cf6e6c0aa93a9e1c451b7de712aa40e30a4838a7e1df62f"
   },
   {
     "id": "goyo-040",
@@ -668,7 +668,7 @@
     "instrument": "cello",
     "genre": "classical",
     "bpm": 64,
-    "duration": 92.52,
+    "duration": 92.592,
     "src": "assets/audio/goyo-040.mp3",
     "description": "첼로의 부드러운 선율로 채운 실내악",
     "composer": "고요 오리지널",
@@ -676,8 +676,8 @@
     "keyMidi": 60,
     "meter": "3/4",
     "seed": 20313,
-    "bytes": 925716,
-    "sha256": "8491524dbc6890a2588ed0de95cdb31de109576b5263ab4cdccf46ad297f89bf"
+    "bytes": 741180,
+    "sha256": "4a92b6adec3a20b9cc1ac51bcff2ec3d5271d52fe9fcedf425fcf6f376299c4b"
   },
   {
     "id": "goyo-041",
@@ -685,7 +685,7 @@
     "instrument": "cello",
     "genre": "newage",
     "bpm": 56,
-    "duration": 105.372,
+    "duration": 105.336,
     "src": "assets/audio/goyo-041.mp3",
     "description": "첼로의 부드러운 선율로 채운 뉴에이지",
     "composer": "고요 오리지널",
@@ -693,8 +693,8 @@
     "keyMidi": 62,
     "meter": "4/4",
     "seed": 20584,
-    "bytes": 1054236,
-    "sha256": "35cfebe4ad6bb03058b84a603de6cedad61c0f4bec39194d4b144669e657e373"
+    "bytes": 843132,
+    "sha256": "2a2dbd802e7d342bc5cf23a36b9ba0dd7c3bbd703de8c50c54d55e0d27a3019d"
   },
   {
     "id": "goyo-042",
@@ -710,8 +710,8 @@
     "keyMidi": 65,
     "meter": "3/4",
     "seed": 20855,
-    "bytes": 985835,
-    "sha256": "3a73ccdd4c47c1d9ce4f49bc3fc060cfd8434325a302d211c2aa485def50cf25"
+    "bytes": 788699,
+    "sha256": "a500203b5bd7108b49853685b77f5bfe187b7e8b5816a34b44b8c84810e1cf65"
   },
   {
     "id": "goyo-043",
@@ -727,8 +727,8 @@
     "keyMidi": 59,
     "meter": "3/4",
     "seed": 21126,
-    "bytes": 1099953,
-    "sha256": "861587a6180e348b4570cf22ca53d62b9ee20c041e6e402bab99662e7d313b83"
+    "bytes": 879993,
+    "sha256": "c9b117981974d111e05093bfa827a7867948794e3abc8cb7b58e259c8214a8c4"
   },
   {
     "id": "goyo-044",
@@ -744,8 +744,8 @@
     "keyMidi": 64,
     "meter": "4/4",
     "seed": 21397,
-    "bytes": 1026516,
-    "sha256": "ff5c6f4ce941f64e7a2a0bbfae7f8da4e11a211e6dd136b6efc2e45551cd9354"
+    "bytes": 821244,
+    "sha256": "5435da22e51b88c137384c50c0565343dcfb3424142f267abe6721a776d24ab3"
   },
   {
     "id": "goyo-045",
@@ -761,8 +761,8 @@
     "keyMidi": 60,
     "meter": "4/4",
     "seed": 21668,
-    "bytes": 1061073,
-    "sha256": "6e2238d422cd11ff8e73fcbb239b7d9e438df38630bceed8fa4417da0b8ea90a"
+    "bytes": 848889,
+    "sha256": "649d0e1a9bc2ae2d23872a8f855dde2e0eabe3f1b8e7e0ce14b0a7d78863e845"
   },
   {
     "id": "goyo-046",
@@ -778,8 +778,8 @@
     "keyMidi": 62,
     "meter": "4/4",
     "seed": 21939,
-    "bytes": 1230995,
-    "sha256": "117964f930017ce0c43bc44132bfcbf31c227ea3214a29daf421eb839233b3b6"
+    "bytes": 984827,
+    "sha256": "fdf1356af39a7ec8fe3d14d3781f2b879fb05f44d8abcd3ef913175b38ac5a81"
   },
   {
     "id": "goyo-047",
@@ -795,8 +795,8 @@
     "keyMidi": 65,
     "meter": "3/4",
     "seed": 22210,
-    "bytes": 994839,
-    "sha256": "90ae897cf0e39aefeaaab86e4eaecf4598ea1664087c30d94ba7a74221e83927"
+    "bytes": 795903,
+    "sha256": "da5ac52cde2d726a94c3ee9edeafe615099a51725f6f457a713a1c06bc82d42d"
   },
   {
     "id": "goyo-048",
@@ -812,8 +812,8 @@
     "keyMidi": 57,
     "meter": "4/4",
     "seed": 22481,
-    "bytes": 1140992,
-    "sha256": "fac8ee4d73754102a41585148a87b7fbe9b19c256a429a019b523db61a6eab84"
+    "bytes": 912824,
+    "sha256": "a9c4399eceda747c4b63b677a2177413ad4afad048c4f299a027a98019729289"
   },
   {
     "id": "goyo-049",
@@ -821,7 +821,7 @@
     "instrument": "musicbox",
     "genre": "lullaby",
     "bpm": 56,
-    "duration": 106.128,
+    "duration": 106.164,
     "src": "assets/audio/goyo-049.mp3",
     "description": "오르골의 부드러운 선율로 채운 자장가",
     "composer": "고요 오리지널",
@@ -829,8 +829,8 @@
     "keyMidi": 55,
     "meter": "3/4",
     "seed": 22752,
-    "bytes": 1061795,
-    "sha256": "1d8611864aa607e35b0a9bf1584b7de1b3b2e8c878f3ab87af1234a4304b3509"
+    "bytes": 849755,
+    "sha256": "e1e48df680b2fe63b618022d2b16fe1f5ff657edcb85f225bb2cd7b7c87bff96"
   },
   {
     "id": "goyo-050",
@@ -846,8 +846,8 @@
     "keyMidi": 60,
     "meter": "3/4",
     "seed": 23023,
-    "bytes": 1059269,
-    "sha256": "edd6ff1b1f9bb63e157cb2c795e9ea3a1727d828bfdaff4cb1c3c512498d5d63"
+    "bytes": 847445,
+    "sha256": "7230265df953377a63671cfa6eb0d932770cfe450a828efb2d489a65ba35b16d"
   },
   {
     "id": "goyo-051",
@@ -855,7 +855,7 @@
     "instrument": "rhodes",
     "genre": "jazz",
     "bpm": 60,
-    "duration": 98.604,
+    "duration": 98.388,
     "src": "assets/audio/goyo-051.mp3",
     "description": "일렉트릭 피아노의 부드러운 선율로 채운 슬로 재즈",
     "composer": "고요 오리지널",
@@ -863,8 +863,8 @@
     "keyMidi": 62,
     "meter": "4/4",
     "seed": 23294,
-    "bytes": 986559,
-    "sha256": "413603949eee2c94abbdcb2b8a7a37a4f9fe639f558dfecc19bb59fa346b60ef"
+    "bytes": 787551,
+    "sha256": "dae058ce999042f10dbdf968600d3318539add292398a49d387553f2560027f1"
   },
   {
     "id": "goyo-052",
@@ -880,8 +880,8 @@
     "keyMidi": 65,
     "meter": "4/4",
     "seed": 23565,
-    "bytes": 1019676,
-    "sha256": "bb5835795c005e822617d20fc1457371882f78c1814c5c960b5b11c28e4d8ffb"
+    "bytes": 815772,
+    "sha256": "c45f0688ffc31342ffe3de77b77f1e46e0444a4b9cee4ee8a38d8169d7aacc54"
   },
   {
     "id": "goyo-053",
@@ -889,7 +889,7 @@
     "instrument": "rhodes",
     "genre": "classical",
     "bpm": 50,
-    "duration": 117.972,
+    "duration": 117.936,
     "src": "assets/audio/goyo-053.mp3",
     "description": "일렉트릭 피아노의 부드러운 선율로 채운 실내악",
     "composer": "고요 오리지널",
@@ -897,8 +897,8 @@
     "keyMidi": 57,
     "meter": "4/4",
     "seed": 23836,
-    "bytes": 1180239,
-    "sha256": "80ccb66dcd5c422ab4da5e647a5510d184381c783b2144b41196e7dc34e1d5dc"
+    "bytes": 943935,
+    "sha256": "00cac42e393ec067d756b84bb27f23596df963d7d7fbfef1bef5127d4a057575"
   },
   {
     "id": "goyo-054",
@@ -914,8 +914,8 @@
     "keyMidi": 55,
     "meter": "3/4",
     "seed": 24107,
-    "bytes": 958115,
-    "sha256": "8681de9719f8790faae533d38fe9b34d97c38427f445ef3a8f2037a376018351"
+    "bytes": 766523,
+    "sha256": "d0c2ad882f1f18f1ee61c052ec770c040b69c9a4758dad2d94d40a9b0d9be2b4"
   },
   {
     "id": "goyo-055",
@@ -931,8 +931,8 @@
     "keyMidi": 59,
     "meter": "4/4",
     "seed": 24378,
-    "bytes": 1096709,
-    "sha256": "f7984e4996a3c1db4c4599a2a069845d58ce8a4ec5272fdb42a0a9b5da6ed2ac"
+    "bytes": 877397,
+    "sha256": "55161f0b7a10cefd1431acac4e7a610a7503ee0b2249391134208f4e45c2382b"
   },
   {
     "id": "goyo-056",
@@ -948,7 +948,7 @@
     "keyMidi": 64,
     "meter": "3/4",
     "seed": 24649,
-    "bytes": 1018955,
-    "sha256": "24786224b2412abb28ee301d06ae0346423f7a21843029ab9c88f057028c0f5e"
+    "bytes": 815195,
+    "sha256": "19a382fd02500d58252be1f0120f2666a349083be4b7a77222b76b9124e0f355"
   }
 ]

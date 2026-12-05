@@ -6,7 +6,7 @@
   "fluidsynthVersion": "2.4.4",
   "ffmpegVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
   "masterSampleRate": 32000,
-  "encoding": "MP3 80 kbps stereo",
+  "encoding": "MP3 64 kbps stereo",
   "catalogueLicense": "GPL-2.0",
   "newCompositions": true,
   "sampledInstrumentRender": true,
