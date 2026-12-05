@@ -242,6 +242,9 @@ test('SW supports exact, suffix and invalid byte ranges, scoped cache cleanup', 
   assert.equal(suffix.headers.get('content-range'), 'bytes 1004-1023/1024');
   assert.equal((await range('bytes=1024-')).status, 416);
   assert.equal((await range('bytes=0-9,20-29')).status, 416);
+  let refresh;
+  handlers.fetch({ request: new Request(url, { cache: 'reload' }), respondWith: value => { refresh = value; } });
+  await assert.rejects(refresh, /offline/); // A refresh must not return an older cached file.
   await cacheStorage.open('ddalkkak-v4');
   await cacheStorage.open('goyo-%2Fddalkkak%2Fgoyo%2F-shell-old');
   await cacheStorage.open('goyo-%2Fother%2F-shell-old');

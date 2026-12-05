@@ -157,7 +157,8 @@ export class OfflineStore extends EventTarget {
           if (!size || (Number(track.bytes) > 0 && size !== Number(track.bytes))) {
             if (!size) this._stored.delete(track.id);
             // No Range header: Cache API only accepts complete 200 responses.
-            const response = await this.fetcher(url, { signal, cache: 'no-cache' });
+            // Explicit downloads refresh the network copy; media playback may use cache.
+            const response = await this.fetcher(url, { signal, cache: 'reload' });
             if (response.status !== 200) throw new Error(`음원 다운로드 실패 (${response.status})`);
             const data = await response.arrayBuffer();
             if (signal.aborted) break;

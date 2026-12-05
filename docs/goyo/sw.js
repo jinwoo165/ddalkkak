@@ -32,6 +32,7 @@ self.addEventListener('message', event => {
 });
 
 async function cachedAudio(request) {
+  if (request.cache === 'reload') return fetch(request);
   const cache = await caches.open(AUDIO_CACHE);
   const response = await cache.match(request.url);
   if (!response) return fetch(request);
