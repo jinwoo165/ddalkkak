@@ -51,3 +51,5 @@ GitHub Pages는 앱과 MP3를 제공합니다. 저장한 MP3와 앱 화면은 �
 HTTPS 또는 localhost에서 실행해야 오프라인 기능을 사용할 수 있습니다. 앱 변경 시 `sw.js`의 SHELL_VERSION을 올립니다. 음원 캐시는 audio-v1이며 새 음원 URL은 audio-v2 폴더에 있어 과거 곡과 구분합니다. 설정 키 `goyo.settings.v1`과 백업 v1 가져오기 호환성을 유지합니다.
 
 예전 `generate_music.py`, `finish_catalogue.py`, `prepare_release.py`는 최초 디지털 음원 제작 기록이며 현재 음원 배포에 사용하지 않습니다. 현재 재현 명령은 `python3 goyo-project/build_curated_music.py --workers 3`입니다.
+
+구버전 화면이 열린 채로 업데이트되는 경우를 위해 `assets/audio/`의 예전 파일은 호환용으로 남겨 둡니다. 새 목록·검색·추천·다운로드에서는 54개의 새 파일만 사용합니다. 구버전 출처는 `assets/legacy-audio-credits.md`에 보존합니다.
