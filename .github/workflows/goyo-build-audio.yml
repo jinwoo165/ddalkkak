@@ -1,0 +1,47 @@
+name: Build Goyo music for release
+
+on:
+  push:
+    branches: [goyo-release]
+    paths:
+      - 'goyo-project/generate_music.py'
+      - 'goyo-project/finish_catalogue.py'
+      - 'goyo-project/prepare_release.py'
+      - '.github/workflows/goyo-build-audio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goyo-audio-release
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/goyo-release'
+    runs-on: ubuntu-latest
+    container: debian:13-slim
+    timeout-minutes: 25
+    steps:
+      - name: Install audio rendering tools
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates python3 python3-numpy libfluidsynth3 timgm6mb-soundfont ffmpeg
+      - name: Check out the preparation branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: goyo-release
+      - name: Render and inspect all 56 compositions
+        run: |
+          python3 goyo-project/generate_music.py --out /tmp/goyo-build --workers 4
+          python3 goyo-project/finish_catalogue.py --out /tmp/goyo-build --workers 4
+          python3 goyo-project/prepare_release.py /tmp/goyo-build
+      - name: Commit only verified music assets to the preparation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/goyo/assets/audio docs/goyo/tracks.json goyo-project/report.json goyo-project/production.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build verified Goyo music catalog"
+          git push origin HEAD:goyo-release

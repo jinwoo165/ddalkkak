@@ -1,0 +1,14 @@
+{
+  "soundfont": "TimGM6mb.sf2",
+  "soundfontBytes": 5969788,
+  "soundfontSHA256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
+  "soundfontLicense": "GPL-2.0",
+  "fluidsynthVersion": "2.4.4",
+  "ffmpegVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "masterSampleRate": 32000,
+  "encoding": "MP3 80 kbps stereo",
+  "catalogueLicense": "GPL-2.0",
+  "newCompositions": true,
+  "sampledInstrumentRender": true,
+  "externalMusicGenerationAPI": false
+}

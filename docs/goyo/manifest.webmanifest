@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "고요 — 밤을 위한 작은 음악실",
+  "short_name": "고요",
+  "description": "56곡의 오리지널 디지털 악기 음악을 인터넷 없이 이어 듣는 숙면 음악 앱",
+  "lang": "ko",
+  "start_url": "./?source=installed",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d1626",
+  "theme_color": "#101a2d",
+  "categories": [
+    "music",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
