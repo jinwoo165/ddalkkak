@@ -10,5 +10,6 @@
   "catalogueLicense": "GPL-2.0",
   "newCompositions": true,
   "sampledInstrumentRender": true,
-  "externalMusicGenerationAPI": false
+  "externalMusicGenerationAPI": false,
+  "renderEnvironment": "GitHub Actions / Debian 13"
 }
