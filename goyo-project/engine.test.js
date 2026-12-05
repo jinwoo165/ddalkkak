@@ -202,6 +202,26 @@ test('clear deletes only this app audio cache, preserving sibling app and shell'
   store.destroy();
 });
 
+test('a new music catalogue never reports or plays old cached recordings as new tracks', async () => {
+  const cacheStorage = new MemoryStorage();
+  const options = { cacheStorage, baseURL: 'https://example.com/goyo/', fetcher: async () => mp3Response() };
+  const oldStore = new OfflineStore([tracks[0]], options);
+  await oldStore.init({ register: false }); await oldStore.download();
+  const replacement = { ...tracks[0], id: 'goyo2-001', src: 'assets/audio-v2/goyo2-001.mp3' };
+  const newStore = new OfflineStore([replacement], options);
+  await newStore.init({ register: false });
+  assert.equal(newStore.snapshot().storedCount, 0);
+  assert.equal(newStore.has(replacement), false);
+  assert.equal(await newStore.getBlobUrl(replacement), null);
+  await newStore.download();
+  assert.equal(newStore.has(replacement), true);
+  const cache = await cacheStorage.open(newStore.cacheName);
+  assert.equal((await cache.keys()).length, 2);
+  assert.ok(await cache.match(oldStore.urlFor(tracks[0])), 'Old recording stays available to the old app until intentionally removed');
+  assert.ok(await cache.match(newStore.urlFor(replacement)));
+  oldStore.destroy(); newStore.destroy();
+});
+
 test('cancellation preserves completed files and reports partial result', async () => {
   const cacheStorage = new MemoryStorage();
   const store = new OfflineStore(tracks, { cacheStorage, baseURL: 'https://example.com/goyo/', fetcher: async (url, { signal }) => {
