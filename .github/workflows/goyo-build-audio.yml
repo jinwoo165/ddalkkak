@@ -32,6 +32,11 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: goyo-release
+      - name: Verify the checked-out preparation branch
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git branch --show-current)" = goyo-release
+          git push --dry-run origin HEAD:goyo-release
       - name: Render and inspect all 56 compositions
         run: |
           python3 goyo-project/generate_music.py --out /tmp/goyo-build --workers 4
