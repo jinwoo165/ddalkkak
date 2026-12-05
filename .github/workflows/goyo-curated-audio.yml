@@ -1,0 +1,48 @@
+name: Prepare licensed Goyo selection
+
+on:
+  push:
+    branches: [goyo-music-refresh]
+    paths:
+      - 'goyo-project/curation_manifest.json'
+      - 'goyo-project/build_curated_music.py'
+      - '.github/workflows/goyo-curated-audio.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: goyo-curated-audio
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/goyo-music-refresh'
+    runs-on: ubuntu-latest
+    container: debian:13-slim
+    timeout-minutes: 30
+    steps:
+      - name: Install decoding tools
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates python3 ffmpeg
+      - name: Check out the preparation branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: goyo-music-refresh
+      - name: Verify the preparation branch
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git branch --show-current)" = goyo-music-refresh
+          git push --dry-run origin HEAD:goyo-music-refresh
+      - name: Prepare and decode every selected recording
+        run: python3 goyo-project/build_curated_music.py --workers 3
+      - name: Commit the verified catalogue without publishing main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/goyo/assets/audio-v2 docs/goyo/assets/audio-credits.md docs/goyo/credits.html docs/goyo/tracks.json goyo-project/report.json goyo-project/production.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Prepare 54 credited recordings for Goyo offline listening"
+          git push origin HEAD:goyo-music-refresh
