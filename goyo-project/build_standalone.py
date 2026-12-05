@@ -57,8 +57,6 @@ def build(destination):
                  f"store=new OfflineStore(tracks,{{cacheName:'{AUDIO_CACHE}'}});")
     replace_once(destination / "sw.js", "const AUDIO_SCOPE = SCOPE;",
                  f"const AUDIO_SCOPE = new URL('{AUDIO_URL}');")
-    replace_once(destination / "index.html", '<span class="version">고요 2.0</span>',
-                 '<span class="version">고요 2.0.2</span>')
     credits = destination / "credits.html"
     credits.write_text(credits.read_text().replace('href="assets/audio-v2/',
                                                  f'href="{AUDIO_URL}assets/audio-v2/'))

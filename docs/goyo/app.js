@@ -202,7 +202,17 @@ async function download(list) {
   try {const s=await store.download(list);if(!s.cancelled&&!s.failed)toast(`${s.completed}곡을 기기에 저장했어요.`);await updateStorage();renderTracks();renderOffline();}catch(e){toast(e.message);}
 }
 function updateConnection(){const online=navigator.onLine;$('connection').classList.toggle('offline',!online);$('connection').innerHTML=icon(online?'wifi':'download')+`<span>${online?'온라인':'오프라인'}</span>`;}
-async function install() {if(deferredInstall){await deferredInstall.prompt();deferredInstall=null;return;}showDialog('aboutDialog');$('installHelp').hidden=false;$('installHelp').textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?'Safari의 공유 버튼을 누른 뒤 ‘홈 화면에 추가’를 선택하세요.':'Chrome 오른쪽 위 ⋮ 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요. 앱 안의 브라우저라면 Chrome으로 먼저 여세요.';$('installHelp').scrollIntoView({block:'center'});}
+async function install() {
+  if(location.origin==='https://jinwoo165.github.io'&&location.pathname.startsWith('/ddalkkak/goyo/')){
+    if(!navigator.onLine){toast('고요를 별도로 설치하려면 인터넷에 연결해 주세요. 저장한 음악은 계속 들을 수 있어요.');return;}
+    location.assign('https://jinwoo165.github.io/goyo/');
+    return;
+  }
+  if(deferredInstall){await deferredInstall.prompt();deferredInstall=null;return;}
+  showDialog('aboutDialog');$('installHelp').hidden=false;
+  $('installHelp').textContent=/iPhone|iPad|iPod/.test(navigator.userAgent)?'Safari의 공유 버튼을 누른 뒤 ‘홈 화면에 추가’를 선택하세요.':'Chrome 오른쪽 위 ⋮ 메뉴에서 ‘앱 설치’ 또는 ‘홈 화면에 추가’를 선택하세요. 앱 안의 브라우저라면 Chrome으로 먼저 여세요.';
+  $('installHelp').scrollIntoView({block:'center'});
+}
 
 function bind() {
   document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
