@@ -1,15 +1,15 @@
 {
-  "soundfont": "TimGM6mb.sf2",
-  "soundfontBytes": 5969788,
-  "soundfontSHA256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854",
-  "soundfontLicense": "GPL-2.0",
-  "fluidsynthVersion": "2.4.4",
-  "ffmpegVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
-  "masterSampleRate": 32000,
-  "encoding": "MP3 64 kbps stereo",
-  "catalogueLicense": "GPL-2.0",
-  "newCompositions": true,
-  "sampledInstrumentRender": true,
+  "edition": "goyo-selection-2026-12",
+  "sourceCheckedDate": "2026-12-05",
+  "encoding": "MP3 160 kbps stereo / 44.1 kHz",
+  "originalComposition": false,
   "externalMusicGenerationAPI": false,
-  "renderEnvironment": "GitHub Actions / Debian 13"
+  "sourceRecordings": "Credited CC recordings selected in curation_manifest.json",
+  "processing": "Constant gain, short fades, first 178s excerpts for long originals. No pitch/time change.",
+  "audioLicenses": [
+    "CC BY 2.5",
+    "CC BY 3.0",
+    "CC BY 4.0"
+  ],
+  "ffmpegVersion": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
 }
